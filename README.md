@@ -1,34 +1,90 @@
-Problem code- JP-001- Programming Language - Java/Python - 
- Problem Statement - Design and develop a Java/Python application to identify and remove duplicate applications based on content (not based on Filename, file type, or timestamp). Also organize the applications into categories based on pre-defined rules.
-Brief: The aim of this project is to build an intelligent application management tool that can identify and eliminate redundant application installations by analyzing their content rather than relying on superficial file system attributes. This application will employ content-based comparison techniques to accurately detect duplicates, even if they have different filenames, types, or timestamps. Furthermore, it will incorporate a rule-based categorization system to organize the identified applications into predefined categories, providing a structured and manageable overview of the installed software.
-Outcome: A Java or Python application capable of identifying and removing duplicate applications based on content analysis and organizing applications into categories according to pre-defined rules.
-Tools:
-•⁠  ⁠Java: 
-o	Java Development Kit (JDK)
-o	Apache Commons IO (for file handling)
-o	Hashing libraries (e.g., Apache Commons Codec for SHA-256/MD5)
-o	Rule engine (e.g., Drools - optional for more complex rules)
-•⁠  ⁠Python: 
-o	Python 3.x
-o	os module (for file system interaction)
-o	hashlib (for generating content hashes)
-o	json or yaml (for defining categorization rules)
-o	Rule engine (e.g., rule-engine - optional for more complex rules)
-Constraints:
-•⁠  ⁠Duplicate identification must be based on the content of the application files (e.g., executable code, libraries) and not solely on metadata.
-•⁠  ⁠The application should provide a mechanism to define and manage pre-defined categorization rules.
-•⁠  ⁠Users should be presented with a list of identified duplicate applications and have the option to select which ones to remove.
-•⁠  ⁠The categorization process should be automated based on the defined rules.
-•⁠  ⁠The application should handle different application file structures and sizes efficiently.
-Key Features:
-•⁠  ⁠Content-Based Duplicate Detection: Generates cryptographic hashes (e.g., SHA-256) of application files to identify duplicates regardless of filename, type, or timestamp.
-•⁠  ⁠Rule-Based Categorization: Allows users to define rules based on application metadata (e.g., extracted information from manifests, file paths, or potentially basic content analysis) to automatically categorize applications.
-•⁠  ⁠Duplicate Removal: Provides a user interface or command-line option to remove selected duplicate applications.
-•⁠  ⁠Categorized Application Listing: Presents a clear and organized view of the installed applications, grouped according to the defined categories.
-•⁠  ⁠Configuration Management: Enables users to configure the directories to scan for applications and manage the categorization rules.
-•⁠  ⁠Logging and Reporting: Provides logs of the duplicate identification, removal, and categorization processes.
+# 🧠 Application Duplicate Identifier
 
+### Problem Code: JP-001  
+**Programming Language:** Java / Python  
+**Author:** Kamlesh Singh  
 
+---
 
+## 📜 Problem Statement
 
+Design and develop a **Java/Python application** to identify and remove duplicate applications based on **content (not based on filename, file type, or timestamp)**.  
+Additionally, the system should organize applications into **categories** based on predefined rules.
+
+---
+
+## 🎯 Objective
+
+The goal of this project is to build an **intelligent application management tool** that can:
+- Identify and eliminate redundant application installations using **content-based comparison**.
+- Categorize applications automatically using **rule-based logic**.
+
+This approach ensures that duplicates are accurately detected even if they differ in name, type, or modification date.
+
+---
+
+## 🧩 Key Features
+
+1. **🔍 Content-Based Duplicate Detection**  
+   - Uses cryptographic hashing algorithms (e.g., SHA-256 or MD5) to analyze file content.  
+   - Detects duplicates regardless of filename, file type, or timestamp.
+
+2. **⚙️ Rule-Based Categorization**  
+   - Supports predefined categorization rules defined in JSON/YAML format.  
+   - Organizes applications into logical groups (e.g., “System Utilities”, “Media Players”, “Development Tools”, etc.).  
+
+3. **🗑️ Duplicate Removal**  
+   - Allows users to review identified duplicates.  
+   - Users can choose which duplicates to delete via command-line or UI.
+
+4. **📁 Configurable Directory Scanning**  
+   - Lets users specify which directories to scan for applications.
+
+5. **🧾 Logging & Reporting**  
+   - Generates logs and reports for duplicate detection, removal, and categorization processes.
+
+---
+
+## ⚒️ Tools & Libraries
+
+### 🐍 For Python Implementation
+- `os` – for file system traversal  
+- `hashlib` – for content hashing (SHA-256/MD5)  
+- `json` or `yaml` – for defining categorization rules  
+- `rule-engine` *(optional)* – for complex rule-based categorization  
+- `argparse` – for command-line argument handling  
+- `logging` – for activity logs  
+
+### ☕ For Java Implementation
+- **JDK** (Java Development Kit)  
+- **Apache Commons IO** – for file handling utilities  
+- **Apache Commons Codec** – for SHA-256/MD5 hashing  
+- **Drools (optional)** – for rule-based categorization  
+- **Log4j** – for logging  
+
+---
+
+## ⚙️ How It Works
+
+1. **Scan Directories**  
+   - Recursively scans user-specified directories to find application files.  
+
+2. **Generate Hashes**  
+   - Calculates cryptographic hashes of each file’s content.  
+   - Identifies duplicates by comparing identical hashes.  
+
+3. **Categorize Applications**  
+   - Reads predefined rules from a `rules.json` or `rules.yaml` file.  
+   - Categorizes each application accordingly.  
+
+4. **Display & Remove Duplicates**  
+   - Presents a list of duplicate applications.  
+   - Users can confirm which duplicates to delete.
+
+5. **Generate Report**  
+   - Logs details of duplicates found, removed, and categorized.
+
+---
+
+## 🧪 Example Directory Structure
 
