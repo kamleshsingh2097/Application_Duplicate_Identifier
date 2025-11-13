@@ -86,5 +86,4 @@ This approach ensures that duplicates are accurately detected even if they diffe
 
 ---
 
-## 🧪 Example Directory Structure
 
